@@ -2,10 +2,12 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private Rigidbody _rb;
-    [SerializeField] private float _speed = 5;
-    [SerializeField] private float _turnSpeed = 360;
-    private Vector3 _input;
+
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] [Range(0,6)] public float moveSpeed = 5;
+    [SerializeField] private float turnSpeed = 360;
+    private Vector3 moveInput;
+    public bool isMoving;
 
     private void Update()
     {
@@ -20,20 +22,28 @@ public class PlayerController : MonoBehaviour
 
     private void GatherInput()
     {
-        _input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
+        moveInput = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
     }
 
     private void Look()
     {
-        if (_input == Vector3.zero) return;
+        if (moveInput == Vector3.zero) return;
 
-        var rot = Quaternion.LookRotation(_input.ToIso(), Vector3.up);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, _turnSpeed * Time.deltaTime);
+        var rot = Quaternion.LookRotation(moveInput.ToIso(), Vector3.up);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
     }
 
     private void Move()
     {
-        _rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * _speed * Time.deltaTime);
+        if (moveInput == Vector3.zero)
+        {
+            isMoving = false;
+            return;
+        }
+
+        rb.MovePosition(transform.position + transform.forward * moveInput.normalized.magnitude * Time.deltaTime * moveSpeed);
+        isMoving = true;
+        return;
     }
 }
 
