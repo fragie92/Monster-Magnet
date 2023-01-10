@@ -33,7 +33,7 @@ public class AnimationStateController : MonoBehaviour
 
         if (playerController.isMoving == true && velocity <= 1f)
         {
-            velocity = playerController.moveSpeed / 6f ;
+            velocity = playerController.moveSpeed / PlayerController.maxSpeed;
         }
 
         if(playerController.isMoving == false && velocity >= 0f)

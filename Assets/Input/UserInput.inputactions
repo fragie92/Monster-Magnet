@@ -1,0 +1,34 @@
+{
+    "name": "UserInput",
+    "maps": [
+        {
+            "name": "PlayerControls",
+            "id": "c6913938-39b6-414b-afce-b8d7c6e754cc",
+            "actions": [
+                {
+                    "name": "CameraAngle",
+                    "type": "PassThrough",
+                    "id": "b8d90370-be9d-4dec-badc-43b9b75a77d1",
+                    "expectedControlType": "Delta",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "eafcba45-d0f8-4418-9de4-f4c6cac9f71b",
+                    "path": "<Mouse>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CameraAngle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

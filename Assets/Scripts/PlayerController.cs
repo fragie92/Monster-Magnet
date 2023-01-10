@@ -1,13 +1,28 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
 
-    [SerializeField] private Rigidbody rb;
-    [SerializeField] [Range(0,6)] public float moveSpeed = 5;
-    [SerializeField] private float turnSpeed = 360;
-    private Vector3 moveInput;
+    private Vector3 _moveInput;
+    private UserInput _userInput;
+    private Rigidbody _rb;
+    [SerializeField] private float _turnSpeed = 1440;
+
+    public static float maxSpeed = 10; //AnimationStateConroller' walk ve run animasyonlari arasindaki blend gecisi icin boyle bir degisken tanimlama ihtiyaci duydum.
+    [Range(0, 10)] public float moveSpeed = maxSpeed *.5f; // default deger vermesi ve icin boyle birsey yaptim.
     public bool isMoving;
+    void Awake()
+    {
+        _rb = GetComponent<Rigidbody>();
+        _userInput = new UserInput();
+
+        //_playerInput.PlayerControls.Movement.started += OnJump;
+        //_playerInput.PlayerControls.Movement.performed += OnJump;
+        //_playerInput.PlayerControls.Movement.canceled += OnJump;
+
+    }
 
     private void Update()
     {
@@ -19,32 +34,48 @@ public class PlayerController : MonoBehaviour
     {
         Move();
     }
+    private void OnJump(InputAction.CallbackContext context)
+    {
+        // Something something
+    }
+
 
     private void GatherInput()
     {
-        moveInput = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
+        _moveInput = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
     }
 
     private void Look()
     {
-        if (moveInput == Vector3.zero) return;
+        if (_moveInput == Vector3.zero) return;
 
-        var rot = Quaternion.LookRotation(moveInput.ToIso(), Vector3.up);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
+        var rot = Quaternion.LookRotation(_moveInput.ToIso(), Vector3.up);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, _turnSpeed * Time.deltaTime);
     }
 
     private void Move()
     {
-        if (moveInput == Vector3.zero)
+        if (_moveInput == Vector3.zero)
         {
             isMoving = false;
             return;
         }
 
-        rb.MovePosition(transform.position + transform.forward * moveInput.normalized.magnitude * Time.deltaTime * moveSpeed);
+        _rb.MovePosition(transform.position + transform.forward * _moveInput.normalized.magnitude * Time.deltaTime * moveSpeed);
         isMoving = true;
         return;
     }
+
+    void OnEnable()
+    {
+        _userInput.PlayerControls.Enable();
+    }
+
+    void OnDisable()
+    {
+        _userInput.PlayerControls.Disable();
+    }
+
 }
 
 public static class Helpers
