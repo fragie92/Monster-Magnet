@@ -35,6 +35,15 @@ public partial class @UserInput : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""CameraRotate"",
+                    ""type"": ""Button"",
+                    ""id"": ""ab4b1356-ced4-470d-a08b-3d08c6651011"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -48,6 +57,17 @@ public partial class @UserInput : IInputActionCollection2, IDisposable
                     ""action"": ""CameraAngle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f3f111a2-3d27-46c8-98c4-16d54ea9aa73"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CameraRotate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -57,6 +77,7 @@ public partial class @UserInput : IInputActionCollection2, IDisposable
         // PlayerControls
         m_PlayerControls = asset.FindActionMap("PlayerControls", throwIfNotFound: true);
         m_PlayerControls_CameraAngle = m_PlayerControls.FindAction("CameraAngle", throwIfNotFound: true);
+        m_PlayerControls_CameraRotate = m_PlayerControls.FindAction("CameraRotate", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -117,11 +138,13 @@ public partial class @UserInput : IInputActionCollection2, IDisposable
     private readonly InputActionMap m_PlayerControls;
     private IPlayerControlsActions m_PlayerControlsActionsCallbackInterface;
     private readonly InputAction m_PlayerControls_CameraAngle;
+    private readonly InputAction m_PlayerControls_CameraRotate;
     public struct PlayerControlsActions
     {
         private @UserInput m_Wrapper;
         public PlayerControlsActions(@UserInput wrapper) { m_Wrapper = wrapper; }
         public InputAction @CameraAngle => m_Wrapper.m_PlayerControls_CameraAngle;
+        public InputAction @CameraRotate => m_Wrapper.m_PlayerControls_CameraRotate;
         public InputActionMap Get() { return m_Wrapper.m_PlayerControls; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -134,6 +157,9 @@ public partial class @UserInput : IInputActionCollection2, IDisposable
                 @CameraAngle.started -= m_Wrapper.m_PlayerControlsActionsCallbackInterface.OnCameraAngle;
                 @CameraAngle.performed -= m_Wrapper.m_PlayerControlsActionsCallbackInterface.OnCameraAngle;
                 @CameraAngle.canceled -= m_Wrapper.m_PlayerControlsActionsCallbackInterface.OnCameraAngle;
+                @CameraRotate.started -= m_Wrapper.m_PlayerControlsActionsCallbackInterface.OnCameraRotate;
+                @CameraRotate.performed -= m_Wrapper.m_PlayerControlsActionsCallbackInterface.OnCameraRotate;
+                @CameraRotate.canceled -= m_Wrapper.m_PlayerControlsActionsCallbackInterface.OnCameraRotate;
             }
             m_Wrapper.m_PlayerControlsActionsCallbackInterface = instance;
             if (instance != null)
@@ -141,6 +167,9 @@ public partial class @UserInput : IInputActionCollection2, IDisposable
                 @CameraAngle.started += instance.OnCameraAngle;
                 @CameraAngle.performed += instance.OnCameraAngle;
                 @CameraAngle.canceled += instance.OnCameraAngle;
+                @CameraRotate.started += instance.OnCameraRotate;
+                @CameraRotate.performed += instance.OnCameraRotate;
+                @CameraRotate.canceled += instance.OnCameraRotate;
             }
         }
     }
@@ -148,5 +177,6 @@ public partial class @UserInput : IInputActionCollection2, IDisposable
     public interface IPlayerControlsActions
     {
         void OnCameraAngle(InputAction.CallbackContext context);
+        void OnCameraRotate(InputAction.CallbackContext context);
     }
 }
