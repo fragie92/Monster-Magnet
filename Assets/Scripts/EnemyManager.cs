@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.AI;
-public class Enemy : MonoBehaviour
+public class EnemyManager : MonoBehaviour
 {
-    private NavMeshAgent _navMeshAgent;
     [SerializeField] private Transform _followTarget;
+    private NavMeshAgent _navMeshAgent;
 
     public float damageAmount = 10;
 
@@ -18,6 +18,13 @@ public class Enemy : MonoBehaviour
     void Update()
     {
         _navMeshAgent.destination = _followTarget.position;
+    }
+
+    public void SetTarget(Transform target) // Dusmanlarin ilerleyecegi hedefi EnemySpawner ustunden verebilmek icin boyle bir public method tanimladim
+    {
+        _followTarget = target;
+        // boylelikle inspector uzerinden istersek bu scriptle istersek SpawnManager scriptiyle atama yapabiliyoruz
+
     }
 
     private void OnTriggerEnter(Collider other)
